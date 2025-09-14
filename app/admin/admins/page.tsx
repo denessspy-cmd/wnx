@@ -358,120 +358,108 @@ export default function AdminsManagement() {
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse" style={{tableLayout: 'fixed'}}>
                     <thead className="border-b">
-                      <tr className="flex w-full">
-                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground" style={{flexBasis: '20%'}}>
+                      <tr>
+                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
                           Name
                         </th>
-                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground" style={{flexBasis: '20%'}}>
+                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
                           Email
                         </th>
-                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground" style={{flexBasis: '15%'}}>
+                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
                           Phone
                         </th>
-                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground" style={{flexBasis: '10%'}}>
+                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground">
                           Generation
                         </th>
-                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground" style={{flexBasis: '12%'}}>
+                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground">
                           Registration
                         </th>
-                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground" style={{flexBasis: '8%'}}>
+                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground">
                           Status
                         </th>
-                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground" style={{flexBasis: '10%'}}>
+                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground">
                           Last Login
                         </th>
-                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground" style={{flexBasis: '5%'}}>
+                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground">
                           Actions
                         </th>
                       </tr>
                     </thead>
-                    <StaggerContainer>
-                      <tbody className="w-full flex flex-1">
-                        {filteredAdmins.map((admin, index) => (
-                          <FadeIn key={admin.id} delay={0.6 + index * 0.05} className="w-full">
-                            <tr className="border-b transition-colors hover:bg-muted/50 flex w-full">
-                              <td className="p-4 align-middle" style={{flexBasis: '20%'}}>
-                                <div className="flex items-center gap-2">
-                                  <Shield className="h-4 w-4 text-primary" />
-                                  <span className="font-medium">{admin.fullName}</span>
-                                </div>
-                              </td>
-                              <td className="p-4 align-middle" style={{flexBasis: '20%'}}>
-                                <span className="text-sm">{admin.email}</span>
-                              </td>
-                              <td className="p-4 align-middle" style={{flexBasis: '15%'}}>
-                                <span className="text-sm">{admin.phone}</span>
-                              </td>
-                              <td className="p-4 align-middle text-center" style={{flexBasis: '10%'}}>
-                                <span className="font-medium">{admin.generation}</span>
-                              </td>
-                              <td className="p-4 align-middle text-center" style={{flexBasis: '12%'}}>
-                                <span className="text-sm">{admin.registrationDate.toLocaleDateString()}</span>
-                              </td>
-                              <td className="p-4 align-middle text-center" style={{flexBasis: '8%'}}>
-                                <Badge variant={admin.isActive ? "default" : "secondary"} className="font-medium">
-                                  {admin.isActive ? "Active" : "Inactive"}
-                                </Badge>
-                              </td>
-                              <td className="p-4 align-middle text-center" style={{flexBasis: '10%'}}>
-                                <span className="text-sm">{admin.lastLogin ? admin.lastLogin.toLocaleDateString() : "Never"}</span>
-                              </td>
-                              <td className="p-4 align-middle text-center" style={{flexBasis: '5%'}}>
-                                <DropdownMenu>
-                                  <DropdownMenuTrigger asChild>
-                                    <Button variant="ghost" size="sm">
-                                      <MoreHorizontal className="h-4 w-4" />
-                                    </Button>
-                                  </DropdownMenuTrigger>
-                                  <DropdownMenuContent align="end">
-                                    <DropdownMenuItem onClick={() => openEditModal(admin)}>
-                                      <Edit className="h-4 w-4 mr-2" />
-                                      Edit Admin
-                                    </DropdownMenuItem>
-                                    <DropdownMenuItem onClick={() => toggleAdminStatus(admin.id)}>
-                                      {admin.isActive ? (
-                                        <>
-                                          <UserX className="h-4 w-4 mr-2" />
-                                          Deactivate
-                                        </>
-                                      ) : (
-                                        <>
-                                          <UserCheck className="h-4 w-4 mr-2" />
-                                          Activate
-                                        </>
-                                      )}
-                                    </DropdownMenuItem>
-                                    <DeleteAlert
-                      onConfirm={() => deleteAdmin(admin.id, admin.fullName)}
-                      title="Delete Admin"
-                                      description={`Are you sure you want to delete admin ${admin.name}? This action cannot be undone.`}
-                      trigger={
-                        <DropdownMenuItem
-                          className="text-destructive focus:text-destructive"
-                          onSelect={(e) => e.preventDefault()}
-                          disabled={admin.id === user?.id}
+                    <tbody>
+                      {filteredAdmins.map((admin, index) => (
+                        <tr 
+                          key={admin.id} 
+                          className="border-b transition-colors hover:bg-muted/50"
+                          style={{
+                            opacity: 0,
+                            transform: 'translateY(10px)',
+                            animation: `fadeSlide 0.3s forwards`,
+                            animationDelay: `${index * 0.05}s`
+                          }}
                         >
-                          <Trash2 className="h-4 w-4 mr-2" />
-                          Delete
-                        </DropdownMenuItem>
-                      }
-                    />
-                                  </DropdownMenuContent>
-                                </DropdownMenu>
-                              </td>
-                            </tr>
-                          </FadeIn>
-                        ))}
-                      </tbody>
-                    </StaggerContainer>
+                          <td className="p-4 align-middle">
+                            <div className="flex items-center gap-2">
+                              <Shield className="h-4 w-4 text-primary" />
+                              <span className="font-medium">{admin.fullName}</span>
+                            </div>
+                          </td>
+                          <td className="p-4 align-middle">
+                            <span className="text-sm">{admin.email}</span>
+                          </td>
+                          <td className="p-4 align-middle">
+                            <span className="text-sm">{admin.phone}</span>
+                          </td>
+                          <td className="p-4 align-middle text-center">
+                            <span className="font-medium">{admin.generation}</span>
+                          </td>
+                          <td className="p-4 align-middle text-center">
+                            <span className="text-sm">{admin.registrationDate.toLocaleDateString()}</span>
+                          </td>
+                          <td className="p-4 align-middle text-center">
+                            <Badge variant={admin.isActive ? "default" : "secondary"}>
+                              {admin.isActive ? "Active" : "Inactive"}
+                            </Badge>
+                          </td>
+                          <td className="p-4 align-middle text-center">
+                            <span className="text-sm">
+                              {admin.lastLogin ? admin.lastLogin.toLocaleDateString() : "Never"}
+                            </span>
+                          </td>
+                          <td className="p-4 align-middle text-center">
+                            <DropdownMenu>
+                              <DropdownMenuTrigger asChild>
+                                <Button variant="ghost" size="sm">
+                                  <MoreHorizontal className="h-4 w-4" />
+                                </Button>
+                              </DropdownMenuTrigger>
+                              <DropdownMenuContent align="end">
+                                <DropdownMenuItem onClick={() => toggleAdminStatus(admin.id)}>
+                                  <Shield className="h-4 w-4 mr-2" />
+                                  {admin.isAdmin ? "Remove Admin" : "Make Admin"}
+                                </DropdownMenuItem>
+                                <Separator />
+                                <DeleteAlert
+                                  onConfirm={() => deleteAdmin(admin.id, admin.fullName)}
+                                  title="Delete Admin"
+                                  description={`Are you sure you want to delete admin ${admin.fullName}? This action cannot be undone.`}
+                                  trigger={
+                                    <DropdownMenuItem
+                                      className="text-destructive focus:text-destructive"
+                                      onSelect={(e) => e.preventDefault()}
+                                    >
+                                      <Trash2 className="h-4 w-4 mr-2" />
+                                      Delete
+                                    </DropdownMenuItem>
+                                  }
+                                />
+                              </DropdownMenuContent>
+                            </DropdownMenu>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
                   </table>
                 </div>
-
-                {filteredAdmins.length === 0 && (
-                  <div className="text-center py-8">
-                    <p className="text-muted-foreground">No administrators found matching your search criteria.</p>
-                  </div>
-                )}
               </CardContent>
             </Card>
           </SlideUp>

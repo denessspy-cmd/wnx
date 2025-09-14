@@ -621,14 +621,14 @@ function AdminDashboardContent() {
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-semibold mb-2 group-hover/activity:text-primary transition-colors duration-200">{activity.description}</p>
                             {activity.user && <p className="text-xs text-muted-foreground mb-2">by <span className="font-medium text-foreground">{activity.user}</span></p>}
-                            <p className="text-xs text-muted-foreground flex items-center gap-2">
+                            <div className="text-xs text-muted-foreground flex items-center gap-2">
                               <div className="flex items-center gap-1">
                                 <Calendar className="h-3 w-3" />
                                 <span>{activity.timestamp.toLocaleDateString()}</span>
                               </div>
                               <span className="text-muted-foreground/60">•</span>
                               <span>{activity.timestamp.toLocaleTimeString()}</span>
-                            </p>
+                            </div>
                           </div>
                           <div className="flex-shrink-0">{getActivityBadge(activity.type)}</div>
                         </div>

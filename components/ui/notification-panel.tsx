@@ -30,7 +30,7 @@ interface NotificationPanelProps {
 }
 
 // Mock notifications data
-const mockNotifications: Notification[] = [
+const getMockNotifications = (): Notification[] => [
   {
     id: '1',
     title: 'New Course Available',
@@ -105,12 +105,17 @@ const formatTimestamp = (timestamp: Date) => {
 }
 
 export function NotificationPanel({ className }: NotificationPanelProps) {
-  const [notifications, setNotifications] = useState<Notification[]>(mockNotifications)
+  const [notifications, setNotifications] = useState<Notification[]>([])
   const [isOpen, setIsOpen] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [deletingIds, setDeletingIds] = useState<Set<string>>(new Set())
 
   const unreadCount = notifications.filter(n => !n.read).length
+
+  // Initialize notifications on client side to avoid hydration mismatch
+  useEffect(() => {
+    setNotifications(getMockNotifications())
+  }, [])
 
   // Simulate real-time updates
   useEffect(() => {

@@ -54,7 +54,7 @@ export function Modal({
   }, [isOpen])
 
   React.useEffect(() => {
-    if (!isOpen) return
+    if (!isOpen || typeof window === 'undefined') return
 
     const handleEscape = (e: KeyboardEvent) => {
       if (closeOnEscape && e.key === "Escape") {
@@ -63,18 +63,26 @@ export function Modal({
     }
 
     const handleBodyScroll = () => {
-      document.body.style.overflow = "hidden"
+      if (typeof document !== 'undefined') {
+        document.body.style.overflow = "hidden"
+      }
       return () => {
-        document.body.style.overflow = "unset"
+        if (typeof document !== 'undefined') {
+          document.body.style.overflow = "unset"
+        }
       }
     }
 
     const cleanup = handleBodyScroll()
-    document.addEventListener("keydown", handleEscape)
+    if (typeof document !== 'undefined') {
+      document.addEventListener("keydown", handleEscape)
+    }
 
     return () => {
       cleanup()
-      document.removeEventListener("keydown", handleEscape)
+      if (typeof document !== 'undefined') {
+        document.removeEventListener("keydown", handleEscape)
+      }
     }
   }, [isOpen, onClose, closeOnEscape])
 
@@ -123,7 +131,7 @@ export function Modal({
     </ModalContext.Provider>
   )
 
-  return createPortal(modalContent, document.body)
+  return typeof document !== 'undefined' ? createPortal(modalContent, document.body) : null
 }
 
 export function ModalHeader({ className, ...props }: React.ComponentProps<"div">) {

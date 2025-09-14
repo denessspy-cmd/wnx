@@ -128,6 +128,48 @@ export class AdminAPI {
     localStorage.removeItem('userId');
     localStorage.removeItem('isAdmin');
   }
+
+  /**
+   * Get video by ID
+   */
+  static async getVideoById(videoId: string): Promise<any> {
+    return this.get(`/api/admin/videos/${videoId}`);
+  }
+
+  /**
+   * Get videos by lesson ID
+   */
+  static async getVideosByLessonId(lessonId: string): Promise<any[]> {
+    return this.get(`/api/admin/lessons/${lessonId}/videos`);
+  }
+
+  /**
+   * Get all videos
+   */
+  static async getVideos(): Promise<any[]> {
+    return this.get('/api/admin/videos');
+  }
+
+  /**
+   * Create new video
+   */
+  static async createVideo(videoData: any): Promise<any> {
+    return this.post('/api/admin/videos', videoData);
+  }
+
+  /**
+   * Update video
+   */
+  static async updateVideo(videoId: string, videoData: any): Promise<any> {
+    return this.put(`/api/admin/videos/${videoId}`, videoData);
+  }
+
+  /**
+   * Delete video
+   */
+  static async deleteVideo(videoId: string): Promise<any> {
+    return this.delete(`/api/admin/videos/${videoId}`);
+  }
 }
 
 /**

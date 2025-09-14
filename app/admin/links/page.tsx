@@ -651,7 +651,7 @@ function LinksManagementContent() {
                                         <Button
                                           variant="ghost"
                                           size="sm"
-                                          onClick={() => window.open(link.url, '_blank')}
+                                          onClick={() => typeof window !== 'undefined' && window.open(link.url, '_blank')}
                                           className="h-8 w-8 p-0 hover:bg-blue-100 dark:hover:bg-blue-900/20"
                                         >
                                           <ExternalLink className="h-4 w-4" />
@@ -782,7 +782,7 @@ function LinksManagementContent() {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => window.open(selectedLink.url, '_blank')}
+                    onClick={() => typeof window !== 'undefined' && window.open(selectedLink.url, '_blank')}
                   >
                     <ExternalLink className="h-4 w-4" />
                   </Button>

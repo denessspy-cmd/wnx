@@ -47,6 +47,7 @@ import { ThemeToggle } from "@/components/theme/theme-toggle"
 import NotificationPanel from "@/components/notifications/NotificationPanel"
 import { GlobalSearch } from "@/components/ui/global-search"
 import { cn } from "@/lib/utils"
+import { Logo } from "./Logo"
 
 interface AdminSidebarProps {
   className?: string
@@ -102,29 +103,11 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
       <div className="relative p-4 border-b border-border/50">
         <div className="flex items-center justify-between">
           {!isCollapsed && (
-            <Link href="/admin/dashboard" className="group flex items-center gap-3 transition-all duration-200 hover:scale-105">
-              <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-r from-primary to-purple-500 rounded-xl blur-lg opacity-20 group-hover:opacity-40 transition-opacity duration-200" />
-                <div className="relative bg-gradient-to-r from-primary to-purple-500 rounded-xl p-2">
-                  <Shield className="h-6 w-6 text-white" />
-                </div>
-              </div>
-              <div className="flex flex-col">
-                <span className="text-lg font-bold bg-gradient-to-r from-primary via-purple-600 to-orange-600 bg-clip-text text-transparent">
-                  WNX Admin
-                </span>
-                <span className="text-xs text-muted-foreground">Admin Portal</span>
-              </div>
-            </Link>
+            <Logo size="md" showText={true} href="/admin/dashboard" />
           )}
           
           {isCollapsed && (
-            <div className="relative mx-auto">
-              <div className="absolute inset-0 bg-gradient-to-r from-primary to-purple-500 rounded-xl blur-lg opacity-20" />
-              <div className="relative bg-gradient-to-r from-primary to-purple-500 rounded-xl p-2">
-                <Shield className="h-6 w-6 text-white" />
-              </div>
-            </div>
+            <Logo size="sm" showText={false} href="/admin/dashboard" />
           )}
           
           <Button

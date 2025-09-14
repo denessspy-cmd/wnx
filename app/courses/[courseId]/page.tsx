@@ -13,7 +13,16 @@ import { Separator } from "@/components/ui/separator"
 import { ArrowLeft, ChevronLeft, ChevronRight, Play, BookOpen, Save, Trash2, ExternalLink, ChevronDown, ChevronUp } from "lucide-react"
 import Link from "next/link"
 import { FadeIn, SlideUp, StaggerContainer, PageTransition, OptimizedSkeleton } from "@/components/ui/optimized-animations"
-import { VideoPlayer } from "@/components/video/video-player"
+import dynamic from "next/dynamic"
+
+const EnhancedUniversalPlayer = dynamic(() => import("@/components/EnhancedUniversalPlayer"), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full bg-black aspect-video flex items-center justify-center text-white">
+      <p>جارٍ تحميل المشغل...</p>
+    </div>
+  ),
+})
 
 interface Video {
   id: string
@@ -83,6 +92,7 @@ export default function CoursePage() {
   const [currentLesson, setCurrentLesson] = useState<Lesson | null>(null)
   const [currentVideoID, setCurrentVideoID] = useState<string | null>(null)
   const [currentVideo, setCurrentVideo] = useState<Video | null>(null)
+  const [videoUrlToPlay, setVideoUrlToPlay] = useState<string | null>(null);
   const [notes, setNotes] = useState<Note[]>([])
   const [currentNote, setCurrentNote] = useState("")
   const [isLoading, setIsLoading] = useState(true)
@@ -115,15 +125,21 @@ export default function CoursePage() {
   }
 
   const handleLessonClick = (lesson: Lesson) => {
+    setVideoUrlToPlay(null);
     setCurrentLesson(lesson)
     if (lesson.videos && lesson.videos.length > 0) {
       setCurrentVideo(lesson.videos[0])
       setCurrentVideoID(lesson.videos[0].id)
+    } else {
+      setCurrentVideo(null);
+      setCurrentVideoID(null);
     }
   }
 
   const handleVideoClick = (video: Video) => {
+    setVideoUrlToPlay(null);
     setCurrentVideo(video)
+    setCurrentVideoID(video.id);
   }
 
   const getNextVideo = () => {
@@ -169,6 +185,37 @@ export default function CoursePage() {
     
     return null
   }
+
+  useEffect(() => {
+    if (!currentVideo || !currentLesson) {
+      setVideoUrlToPlay(null);
+      return;
+    }
+
+    const fetchVideoUrl = async () => {
+      try {
+        setVideoUrlToPlay(null); 
+        const response = await fetch(`/api/video-gateway?videoId=${currentVideo.id}&lessonId=${currentLesson.id}`);
+        if (!response.ok) {
+          throw new Error('Failed to fetch video URL');
+        }
+        const data = await response.json();
+        
+        if (data.customReferer) {
+          const proxiedUrl = `/api/video-stream?url=${encodeURIComponent(data.videoUrl)}&referrer=${encodeURIComponent(data.customReferer)}`;
+          setVideoUrlToPlay(proxiedUrl);
+        } else {
+          setVideoUrlToPlay(data.videoUrl);
+        }
+
+      } catch (error) {
+        console.error("Error fetching video URL:", error);
+        setVideoUrlToPlay(null);
+      }
+    };
+
+    fetchVideoUrl();
+  }, [currentVideo, currentLesson]);
 
   useEffect(() => {
     if (!loading && (!user)) {
@@ -520,49 +567,21 @@ export default function CoursePage() {
 
             {/* Video Player */}
             <Card>
-              <CardContent className="p-0">
-                {currentVideo && currentLesson && (
-                console.log('currentVideo:', currentVideo),
-                  <VideoPlayer
-                    video={{
-                      id: currentVideo.id,
-                      title: currentVideo.title || '',
-                      description: currentVideo.description || '',
-                      video_url: currentVideo.videoUrl,
-                      duration_minutes: typeof currentVideo.duration === 'string' ? parseInt(currentVideo.duration) : parseInt(currentVideo.duration),
-                      use_custom_headers: currentVideo.use_custom_headers || false,
-                      custom_referer: currentVideo.custom_referer,
-                      custom_origin: currentVideo.custom_origin
-                    }}
-                    courseReferrer={course?.referrer}
-                    onProgress={async (progress) => {
-                      // تتبع تقدم المشاهدة
-                      try {
-                        const sessionId = localStorage.getItem('sessionId');
-                        const userId = localStorage.getItem('userId');
-                        
-                        if (sessionId && userId && currentLesson) {
-                          await fetch('/api/videos/progress', {
-                            method: 'POST',
-                            headers: {
-                              'Content-Type': 'application/json',
-                              'Authorization': `Bearer ${sessionId}`,
-                              'X-User-ID': userId,
-                            },
-                            body: JSON.stringify({
-                              video_id: currentVideoID,
-                              user_id: userId,
-                              watch_time_seconds: progress.watchTime,
-                              last_position_seconds: progress.lastPosition,
-                              completed: progress.completed
-                            })
-                          });
-                        }
-                      } catch (error) {
-                        console.error('Error tracking video progress:', error);
-                      }
+              <CardContent className="p-0 aspect-video bg-black">
+                {videoUrlToPlay && currentVideo ? (
+                  <EnhancedUniversalPlayer
+                    key={currentVideo.id}
+                    videoData={{
+                      videoId: currentVideo.id,
+                      videoUrl: videoUrlToPlay,
+                      title: currentVideo.title,
+                      description: currentVideo.description,
                     }}
                   />
+                ) : (
+                  <div className="w-full bg-black aspect-video flex items-center justify-center text-white">
+                    <p>...جاري تحميل الفيديو</p>
+                  </div>
                 )}
               </CardContent>
             </Card>

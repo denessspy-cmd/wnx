@@ -72,6 +72,14 @@ interface VideoItem {
   lesson_title: string
   unit_title: string
   course_title: string
+  video_type?: 'youtube' | 'vimeo' | 'bunny_cdn' | 'mp4' | 'hls'
+  video_quality?: string
+  autoplay?: boolean
+  controls?: boolean
+  muted?: boolean
+  playback_speed?: number
+  subtitle_url?: string
+  subtitle_language?: string
 }
 
 interface VideoFormData {
@@ -86,6 +94,16 @@ interface VideoFormData {
   custom_referer: string
   custom_origin: string
   is_active: boolean
+  video_type: 'youtube' | 'vimeo' | 'bunny_cdn' | 'mp4' | 'hls'
+  bunny_token: string
+  vimeo_private_key: string
+  video_quality: string
+  autoplay: boolean
+  controls: boolean
+  muted: boolean
+  playback_speed: number
+  subtitle_url: string
+  subtitle_language: string
 }
 
 export default function VideosManagement() {
@@ -114,7 +132,17 @@ export default function VideosManagement() {
     use_custom_headers: false,
     custom_referer: '',
     custom_origin: '',
-    is_active: true
+    is_active: true,
+    video_type: 'mp4',
+    bunny_token: '',
+    vimeo_private_key: '',
+    video_quality: 'auto',
+    autoplay: false,
+    controls: true,
+    muted: false,
+    playback_speed: 1.0,
+    subtitle_url: '',
+    subtitle_language: 'ar'
   })
 
   // Fetch data
@@ -258,7 +286,17 @@ export default function VideosManagement() {
       use_custom_headers: video.use_custom_headers,
       custom_referer: video.custom_referer || '',
       custom_origin: video.custom_origin || '',
-      is_active: video.is_active
+      is_active: video.is_active,
+      video_type: video.video_type || 'mp4',
+      bunny_token: '',
+      vimeo_private_key: '',
+      video_quality: video.video_quality || 'auto',
+      autoplay: video.autoplay ?? false,
+      controls: video.controls ?? true,
+      muted: video.muted ?? false,
+      playback_speed: video.playback_speed || 1.0,
+      subtitle_url: video.subtitle_url || '',
+      subtitle_language: video.subtitle_language || 'ar'
     })
     editModal.open()
   }
@@ -294,7 +332,17 @@ export default function VideosManagement() {
       use_custom_headers: false,
       custom_referer: '',
       custom_origin: '',
-      is_active: true
+      is_active: true,
+      video_type: 'mp4',
+      bunny_token: '',
+      vimeo_private_key: '',
+      video_quality: 'auto',
+      autoplay: false,
+      controls: true,
+      muted: false,
+      playback_speed: 1.0,
+      subtitle_url: '',
+      subtitle_language: 'ar'
     })
     setEditingVideo(null)
   }
@@ -309,7 +357,9 @@ export default function VideosManagement() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="text-lg">Loading videos...</div>
+        <div className="text-lg" suppressHydrationWarning>
+          Loading videos...
+        </div>
       </div>
     )
   }
@@ -483,6 +533,156 @@ export default function VideosManagement() {
                     </div>
                   </div>
                 )}
+              </div>
+              
+              {/* Video Type and Settings Section */}
+              <div className="border-t pt-4">
+                <h3 className="text-lg font-medium mb-4">Video Type & Settings</h3>
+                
+                <div className="grid grid-cols-2 gap-4 mb-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="video_type">Video Type</Label>
+                    <Select
+                      value={formData.video_type}
+                      onValueChange={(value) => setFormData({ ...formData, video_type: value as any })}
+                    >
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="mp4">MP4 Direct Link</SelectItem>
+                        <SelectItem value="youtube">YouTube</SelectItem>
+                        <SelectItem value="vimeo">Vimeo</SelectItem>
+                        <SelectItem value="bunny_cdn">Bunny CDN</SelectItem>
+                        <SelectItem value="hls">HLS Stream (m3u8)</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="video_quality">Video Quality</Label>
+                    <Select
+                      value={formData.video_quality}
+                      onValueChange={(value) => setFormData({ ...formData, video_quality: value })}
+                    >
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="auto">Auto</SelectItem>
+                        <SelectItem value="1080p">1080p</SelectItem>
+                        <SelectItem value="720p">720p</SelectItem>
+                        <SelectItem value="480p">480p</SelectItem>
+                        <SelectItem value="360p">360p</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                
+                {/* Conditional fields based on video type */}
+                {formData.video_type === 'bunny_cdn' && (
+                  <div className="space-y-2 mb-4">
+                    <Label htmlFor="bunny_token">Bunny CDN Token</Label>
+                    <Input
+                      id="bunny_token"
+                      value={formData.bunny_token}
+                      onChange={(e) => setFormData({ ...formData, bunny_token: e.target.value })}
+                      placeholder="Enter Bunny CDN security token"
+                    />
+                  </div>
+                )}
+                
+                {formData.video_type === 'vimeo' && (
+                  <div className="space-y-2 mb-4">
+                    <Label htmlFor="vimeo_private_key">Vimeo Private Key</Label>
+                    <Input
+                      id="vimeo_private_key"
+                      value={formData.vimeo_private_key}
+                      onChange={(e) => setFormData({ ...formData, vimeo_private_key: e.target.value })}
+                      placeholder="Enter Vimeo private access key"
+                    />
+                  </div>
+                )}
+                
+                {/* Playback Controls */}
+                <div className="grid grid-cols-3 gap-4 mb-4">
+                  <div className="flex items-center space-x-2">
+                    <Switch
+                      id="autoplay"
+                      checked={formData.autoplay}
+                      onCheckedChange={(checked) => setFormData({ ...formData, autoplay: checked })}
+                    />
+                    <Label htmlFor="autoplay">Autoplay</Label>
+                  </div>
+                  
+                  <div className="flex items-center space-x-2">
+                    <Switch
+                      id="controls"
+                      checked={formData.controls}
+                      onCheckedChange={(checked) => setFormData({ ...formData, controls: checked })}
+                    />
+                    <Label htmlFor="controls">Show Controls</Label>
+                  </div>
+                  
+                  <div className="flex items-center space-x-2">
+                    <Switch
+                      id="muted"
+                      checked={formData.muted}
+                      onCheckedChange={(checked) => setFormData({ ...formData, muted: checked })}
+                    />
+                    <Label htmlFor="muted">Muted</Label>
+                  </div>
+                </div>
+                
+                {/* Subtitles */}
+                <div className="grid grid-cols-2 gap-4 mb-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="subtitle_url">Subtitle URL (VTT)</Label>
+                    <Input
+                      id="subtitle_url"
+                      value={formData.subtitle_url}
+                      onChange={(e) => setFormData({ ...formData, subtitle_url: e.target.value })}
+                      placeholder="https://example.com/subtitles.vtt"
+                    />
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="subtitle_language">Subtitle Language</Label>
+                    <Select
+                      value={formData.subtitle_language}
+                      onValueChange={(value) => setFormData({ ...formData, subtitle_language: value })}
+                    >
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="ar">Arabic</SelectItem>
+                        <SelectItem value="en">English</SelectItem>
+                        <SelectItem value="fr">French</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="playback_speed">Default Playback Speed</Label>
+                  <Select
+                    value={formData.playback_speed.toString()}
+                    onValueChange={(value) => setFormData({ ...formData, playback_speed: parseFloat(value) })}
+                  >
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="0.5">0.5x</SelectItem>
+                      <SelectItem value="0.75">0.75x</SelectItem>
+                      <SelectItem value="1.0">1.0x (Normal)</SelectItem>
+                      <SelectItem value="1.25">1.25x</SelectItem>
+                      <SelectItem value="1.5">1.5x</SelectItem>
+                      <SelectItem value="2.0">2.0x</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
               </div>
               
               <ModalFooter>

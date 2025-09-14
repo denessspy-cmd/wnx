@@ -44,8 +44,8 @@ interface GlobalSearchProps {
   variant?: 'default' | 'compact'
 }
 
-// Mock search data
-const mockSearchResults: SearchResult[] = [
+// Mock search results data
+const getMockSearchResults = (): SearchResult[] => [
   {
     id: '1',
     title: 'Dashboard',
@@ -147,15 +147,21 @@ export function GlobalSearch({ className, placeholder = "Search pages, students,
   const [isOpen, setIsOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<SearchResult[]>([])
-  const [recentSearches, setRecentSearches] = useState<SearchResult[]>(
-    mockSearchResults.filter(r => r.lastAccessed).slice(0, 3)
-  )
+  const [recentSearches, setRecentSearches] = useState<SearchResult[]>([])
+  const [searchData, setSearchData] = useState<SearchResult[]>([])
   const inputRef = useRef<HTMLInputElement>(null)
+
+  // Initialize search data on client side to avoid hydration mismatch
+  useEffect(() => {
+    const data = getMockSearchResults()
+    setSearchData(data)
+    setRecentSearches(data.filter(r => r.lastAccessed).slice(0, 3))
+  }, [])
 
   // Simulate search functionality
   useEffect(() => {
-    if (query.trim()) {
-      const filtered = mockSearchResults.filter(result => 
+    if (query.trim() && searchData.length > 0) {
+      const filtered = searchData.filter(result => 
         result.title.toLowerCase().includes(query.toLowerCase()) ||
         result.description.toLowerCase().includes(query.toLowerCase()) ||
         result.category?.toLowerCase().includes(query.toLowerCase())

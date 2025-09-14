@@ -40,6 +40,7 @@ import toast from 'react-hot-toast'
 import { ThemeToggle, CompactThemeToggle } from "@/components/theme/theme-toggle"
 import NotificationPanel from "@/components/notifications/NotificationPanel"
 import { GlobalSearch } from "@/components/ui/global-search"
+import { Logo } from "./Logo"
 
 export function AdminHeader() {
   const { user, logout } = useSQLiteAuth()
@@ -105,20 +106,7 @@ export function AdminHeader() {
       <div className="container mx-auto px-4 py-4 relative">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link href="/admin/dashboard" className="group flex items-center gap-3 transition-all duration-200 hover:scale-105">
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-primary to-purple-500 rounded-xl blur-lg opacity-20 group-hover:opacity-40 transition-opacity duration-200" />
-              <div className="relative bg-gradient-to-r from-primary to-purple-500 rounded-xl p-2">
-                <Shield className="h-6 w-6 text-white" />
-              </div>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-xl font-bold bg-gradient-to-r from-primary via-purple-600 to-orange-600 bg-clip-text text-transparent">
-                WNX Admin
-              </span>
-              <span className="text-xs text-muted-foreground hidden sm:block">Admin Portal</span>
-            </div>
-          </Link>
+          <Logo size="md" showText={true} href="/admin/dashboard" />
 
           {/* User Menu & Mobile Menu */}
           <div className="flex items-center gap-3">

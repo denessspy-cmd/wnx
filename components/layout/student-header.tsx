@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link"
 import { useRouter, usePathname } from "next/navigation"
 import { useAuth } from "@/components/auth/sqlite-auth-context"
@@ -19,6 +19,7 @@ import { useToast } from "@/hooks/use-toast"
 import { ThemeToggle, CompactThemeToggle } from "@/components/theme/theme-toggle"
 import NotificationPanel from "@/components/notifications/NotificationPanel"
 import { GlobalSearch } from "@/components/ui/global-search"
+import { Logo } from "./Logo"
 
 export function StudentHeader() {
   const { user, logout } = useAuth()
@@ -26,6 +27,11 @@ export function StudentHeader() {
   const pathname = usePathname()
   const { toast } = useToast()
   const [isOpen, setIsOpen] = useState(false)
+  const [title, setTitle] = useState("WNX Platform")
+
+  useEffect(() => {
+    setTitle("منصة WNX")
+  }, [])
 
   const handleSignOut = async () => {
     try {
@@ -84,20 +90,7 @@ export function StudentHeader() {
       <div className="container mx-auto px-4 py-4 relative">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link href="/dashboard" className="group flex items-center gap-3 transition-all duration-200 hover:scale-105">
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-primary to-blue-500 rounded-xl blur-lg opacity-20 group-hover:opacity-40 transition-opacity duration-200" />
-              <div className="relative bg-gradient-to-r from-primary to-blue-500 rounded-xl p-2">
-                <BookOpen className="h-6 w-6 text-white" />
-              </div>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-xl font-bold bg-gradient-to-r from-primary via-blue-600 to-purple-600 bg-clip-text text-transparent">
-                WNX Platform
-              </span>
-              <span className="text-xs text-muted-foreground hidden sm:block">Student Portal</span>
-            </div>
-          </Link>
+          <Logo size="md" showText={true} href="/dashboard" />
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-2 bg-muted/30 backdrop-blur-sm rounded-full px-4 py-2 border border-border/50">
@@ -243,18 +236,7 @@ export function StudentHeader() {
                 <div className="flex flex-col gap-6 py-6">
                   {/* Mobile Header */}
                   <div className="flex items-center gap-3 pb-6 border-b border-border/50">
-                    <div className="relative">
-                      <div className="absolute inset-0 bg-gradient-to-r from-primary to-blue-500 rounded-xl blur-lg opacity-20" />
-                      <div className="relative bg-gradient-to-r from-primary to-blue-500 rounded-xl p-2">
-                        <BookOpen className="h-6 w-6 text-white" />
-                      </div>
-                    </div>
-                    <div className="flex flex-col">
-                      <span className="text-lg font-bold bg-gradient-to-r from-primary via-blue-600 to-purple-600 bg-clip-text text-transparent">
-                        WNX Platform
-                      </span>
-                      <span className="text-xs text-muted-foreground">Student Portal</span>
-                    </div>
+                    <Logo size="sm" showText={true} href={null} />
                   </div>
                   
                   {/* Mobile Navigation */}

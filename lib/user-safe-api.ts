@@ -173,7 +173,7 @@ export function handleApiError(error: string, router?: any) {
   if (error.includes('Session expired') || error.includes('No valid session')) {
     if (router) {
       router.push('/login')
-    } else {
+    } else if (typeof window !== 'undefined') {
       window.location.href = '/login'
     }
   }

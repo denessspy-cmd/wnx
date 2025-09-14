@@ -66,6 +66,8 @@ export function SQLiteAuthProvider({ children }: { children: React.ReactNode }) 
 
   const refreshUser = useCallback(async () => {
     try {
+      if (typeof window === 'undefined') return
+      
       const sessionId = localStorage.getItem('sessionId')
       const userId = localStorage.getItem('userId')
       
@@ -215,6 +217,12 @@ export function SQLiteAuthProvider({ children }: { children: React.ReactNode }) 
   useEffect(() => {
     const checkSession = async () => {
       try {
+        // Only run on client side to avoid hydration mismatch
+        if (typeof window === 'undefined') {
+          setLoading(false)
+          return
+        }
+        
         const sessionId = localStorage.getItem('sessionId')
         const userId = localStorage.getItem('userId')
         

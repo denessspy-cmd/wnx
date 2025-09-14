@@ -19,6 +19,7 @@ export default function StudentLoginPage() {
   const { login, register, isAuthenticated, isAdmin, loading } = useAuth()
   const router = useRouter()
   const { toast } = useToast()
+  // Added logo image for student login page
 
   // Redirect if already authenticated
   useEffect(() => {
@@ -64,7 +65,10 @@ export default function StudentLoginPage() {
         
         // Small delay to ensure auth context is updated
         setTimeout(() => {
-          const isAdminUser = localStorage.getItem('isAdmin') === 'true'
+          // Safe localStorage access to prevent hydration issues
+          const isAdminUser = typeof window !== 'undefined' 
+            ? localStorage.getItem('isAdmin') === 'true'
+            : false
           
           if (isAdminUser) {
             router.push('/admin/dashboard')
@@ -193,7 +197,23 @@ export default function StudentLoginPage() {
         {/* Header */}
         <FadeIn>
           <div className="text-center mb-8">
-          <div className="flex items-center justify-center mb-4">
+            {/* Logo */}
+            <div className="flex flex-col items-center justify-center mb-6">
+              <div className="relative group mb-4">
+                <div className="absolute -inset-1 bg-gradient-to-r from-yellow-500 to-red-500 rounded-xl blur-xl opacity-70 group-hover:opacity-90 transition duration-1000"></div>
+                <div className="relative h-32 w-32 bg-[url('/book-image-new.jpg?t=1234')] bg-cover bg-center rounded-xl border-4 border-yellow-500 shadow-2xl shadow-yellow-500/30 group-hover:shadow-yellow-500/50 transition-all duration-500 group-hover:scale-110" style={{ filter: 'brightness(1.1) contrast(1.1) saturate(1.2)', transform: 'rotate(0deg)' }}>
+                  <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/30 to-red-500/30 rounded-xl opacity-70 group-hover:opacity-90 transition duration-500"></div>
+                </div>
+              </div>
+              <h2 className="text-3xl font-bold mb-2">
+                <span className="bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500">WNX Platform</span>
+              </h2>
+              <p className="text-xl font-medium mb-4">
+                <span className="bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 to-red-500">Educational Excellence</span>
+              </p>
+            </div>
+            
+            <div className="flex items-center justify-center mb-4">
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-r from-primary to-blue-500 rounded-full blur-lg opacity-20 animate-pulse" />
               <BookOpen className="h-12 w-12 text-primary relative z-10" />

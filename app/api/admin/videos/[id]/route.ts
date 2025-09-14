@@ -73,6 +73,7 @@ export async function PUT(
       title,
       description,
       video_url,
+      video_type, // <--- Add video_type
       lesson_id,
       duration_minutes,
       order_index,
@@ -121,6 +122,10 @@ export async function PUT(
     if (description !== undefined) {
       updateFields.push('description = ?')
       updateValues.push(description)
+    }
+    if (video_type !== undefined) { // <--- Add this block
+      updateFields.push('video_type = ?')
+      updateValues.push(video_type)
     }
     if (duration_minutes !== undefined) {
       updateFields.push('duration_minutes = ?')

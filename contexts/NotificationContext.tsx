@@ -43,7 +43,13 @@ interface NotificationProviderProps {
 export const NotificationProvider: React.FC<NotificationProviderProps> = ({ children }) => {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
+  const [isMounted, setIsMounted] = useState(false);
   const { user, getToken } = useAuth();
+
+  // Ensure component is mounted before accessing localStorage
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   // Fetch initial notifications
   const fetchNotifications = useCallback(async () => {
@@ -74,18 +80,32 @@ export const NotificationProvider: React.FC<NotificationProviderProps> = ({ chil
         const data = await response.json();
         const allNotifications = data.notifications || [];
         
-        // Filter out notifications that were cleared locally
-        const clearedNotificationIds = JSON.parse(localStorage.getItem('clearedNotifications') || '[]');
+        // Filter out notifications that were cleared locally (with hydration safety)
+        let clearedNotificationIds: string[] = [];
+        if (typeof window !== 'undefined' && isMounted) {
+          try {
+            clearedNotificationIds = JSON.parse(localStorage.getItem('clearedNotifications') || '[]');
+          } catch (error) {
+            console.warn('Error parsing cleared notifications from localStorage:', error);
+            clearedNotificationIds = [];
+          }
+        }
         const filteredNotifications = allNotifications.filter(
           (notif: Notification) => !clearedNotificationIds.includes(notif.id)
         );
         
         // Clean up localStorage - remove IDs that no longer exist in the database
-        const currentNotificationIds = allNotifications.map((notif: Notification) => notif.id);
-        const validClearedIds = clearedNotificationIds.filter((id: string) => 
-          currentNotificationIds.includes(id)
-        );
-        localStorage.setItem('clearedNotifications', JSON.stringify(validClearedIds));
+        if (typeof window !== 'undefined' && isMounted) {
+          try {
+            const currentNotificationIds = allNotifications.map((notif: Notification) => notif.id);
+            const validClearedIds = clearedNotificationIds.filter((id: string) => 
+              currentNotificationIds.includes(id)
+            );
+            localStorage.setItem('clearedNotifications', JSON.stringify(validClearedIds));
+          } catch (error) {
+            console.warn('Error updating cleared notifications in localStorage:', error);
+          }
+        }
         
         setNotifications(filteredNotifications);
         setUnreadCount(filteredNotifications.length);
@@ -93,7 +113,7 @@ export const NotificationProvider: React.FC<NotificationProviderProps> = ({ chil
     } catch (error) {
       console.error('Error fetching notifications:', error);
     }
-  }, [user, getToken]);
+  }, [user, getToken, isMounted]);
 
   // Polling-based notification fetching
   useEffect(() => {
@@ -142,10 +162,16 @@ export const NotificationProvider: React.FC<NotificationProviderProps> = ({ chil
       });
 
       if (response.ok) {
-        // Add to cleared notifications in localStorage
-        const existingCleared = JSON.parse(localStorage.getItem('clearedNotifications') || '[]');
-        const updatedCleared = [...new Set([...existingCleared, notificationId])];
-        localStorage.setItem('clearedNotifications', JSON.stringify(updatedCleared));
+        // Add to cleared notifications in localStorage (with hydration safety)
+        if (typeof window !== 'undefined' && isMounted) {
+          try {
+            const existingCleared = JSON.parse(localStorage.getItem('clearedNotifications') || '[]');
+            const updatedCleared = [...new Set([...existingCleared, notificationId])];
+            localStorage.setItem('clearedNotifications', JSON.stringify(updatedCleared));
+          } catch (error) {
+            console.warn('Error updating cleared notifications in localStorage:', error);
+          }
+        }
         
         // Remove the notification from the local state (it's now marked as read)
         setNotifications(prev => 
@@ -156,19 +182,25 @@ export const NotificationProvider: React.FC<NotificationProviderProps> = ({ chil
     } catch (error) {
       console.error('Error marking notification as read:', error);
     }
-  }, [user, getToken]);
+  }, [user, getToken, isMounted]);
 
   const clearAllNotifications = useCallback(() => {
-    // Store cleared notification IDs in localStorage
-    const clearedNotificationIds = notifications.map(notif => notif.id);
-    const existingCleared = JSON.parse(localStorage.getItem('clearedNotifications') || '[]');
-    const updatedCleared = [...new Set([...existingCleared, ...clearedNotificationIds])];
-    localStorage.setItem('clearedNotifications', JSON.stringify(updatedCleared));
+    // Store cleared notification IDs in localStorage (with hydration safety)
+    if (typeof window !== 'undefined' && isMounted) {
+      try {
+        const clearedNotificationIds = notifications.map(notif => notif.id);
+        const existingCleared = JSON.parse(localStorage.getItem('clearedNotifications') || '[]');
+        const updatedCleared = [...new Set([...existingCleared, ...clearedNotificationIds])];
+        localStorage.setItem('clearedNotifications', JSON.stringify(updatedCleared));
+      } catch (error) {
+        console.warn('Error storing cleared notifications in localStorage:', error);
+      }
+    }
     
     // Clear notifications locally only, without affecting the database
     setNotifications([]);
     setUnreadCount(0);
-  }, [notifications]);
+  }, [notifications, isMounted]);
 
   const addNotification = useCallback((notification: Notification) => {
     setNotifications(prev => [notification, ...prev]);

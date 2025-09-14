@@ -132,14 +132,14 @@ export default function CoursesManagement() {
     setIsSubmitting(true)
     try {
       const payload = editingCourse 
-        ? { ...formData, id: editingCourse.id }
-        : formData;
-      
-      if (editingCourse) {
-        await AdminAPI.put('/api/admin/courses', payload);
-      } else {
-        await AdminAPI.post('/api/admin/courses', payload);
-      }
+      ? { ...formData, courseId: editingCourse.id }
+      : formData;
+    
+    if (editingCourse) {
+      await AdminAPI.put('/api/admin/courses', payload);
+    } else {
+      await AdminAPI.post('/api/admin/courses', payload);
+    }
       
       await fetchCourses()
       createCourse.close()
@@ -383,91 +383,98 @@ export default function CoursesManagement() {
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse" style={{tableLayout: 'fixed'}}>
                     <thead className="border-b">
-                      <tr className="flex w-full">
-                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground" style={{flexBasis: '20%'}}>
+                      <tr>
+                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground w-[20%]">
                           <div className="flex items-center gap-2">
                             Title
                           </div>
                         </th>
-                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground" style={{flexBasis: '12%'}}>
+                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground w-[12%]">
                           <div className="flex items-center gap-2">
                             Category
                           </div>
                         </th>
-                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground" style={{flexBasis: '12%'}}>
+                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground w-[12%]">
                           <div className="flex items-center gap-2">
                             Difficulty
                           </div>
                         </th>
-                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground" style={{flexBasis: '10%'}}>
+                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground w-[10%]">
                           <div className="flex items-center justify-center gap-2">
                             Duration
                           </div>
                         </th>
-                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground" style={{flexBasis: '10%'}}>
+                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground w-[10%]">
                           <div className="flex items-center justify-center gap-2">
                             Status
                           </div>
                         </th>
-                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground" style={{flexBasis: '10%'}}>
+                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground w-[10%]">
                           <div className="flex items-center justify-center gap-2">
                             Students
                           </div>
                         </th>
-                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground" style={{flexBasis: '16%'}}>
+                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground w-[16%]">
                           <div className="flex items-center gap-2">
                             Created
                           </div>
                         </th>
-                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground" style={{flexBasis: '10%'}}>
+                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground w-[10%]">
                           <div className="flex items-center justify-center gap-2">
                             Actions
                           </div>
                         </th>
                       </tr>
                     </thead>
-                    <StaggerContainer>
-                      <tbody className="w-full flex flex-1 flex-col">
+                    <tbody>
                         {filteredCourses.map((course, index) => (
-                          <FadeIn key={course.id} delay={0.6 + index * 0.05} className="w-full">
-                            <tr className="border-b transition-colors hover:bg-muted/50 flex w-full">
-                              <td className="p-4 align-middle font-medium" style={{flexBasis: '20%'}}>
+                          <tr 
+                            key={course.id}
+                            className="border-b transition-colors hover:bg-muted/50"
+                            style={{
+                              opacity: 0,
+                              transform: 'translateY(10px)',
+                              animation: `fadeSlide 0.3s forwards`,
+                              animationDelay: `${0.1 + index * 0.05}s`
+                            }}
+                          >
+                              <td className="p-4 align-middle font-medium">
                                 <div className="flex items-center gap-2">
                                   <BookOpen className="h-4 w-4 text-primary flex-shrink-0" />
                                   <span className="truncate">{course.title}</span>
                                 </div>
                               </td>
-                              <td className="p-4 align-middle" style={{flexBasis: '12%'}}>
+                              <td className="p-4 align-middle">
                                 <Badge variant={course.category === 'tahseli' ? 'default' : 'secondary'}>
                                   {course.category.charAt(0).toUpperCase() + course.category.slice(1)}
                                 </Badge>
                               </td>
-                              <td className="p-4 align-middle" style={{flexBasis: '12%'}}>
+                              <td className="p-4 align-middle">
                                 <Badge variant="outline">
                                   {course.difficultyLevel ? course.difficultyLevel.charAt(0).toUpperCase() + course.difficultyLevel.slice(1) : 'N/A'}
                                 </Badge>
                               </td>
-                              <td className="p-4 align-middle text-center" style={{flexBasis: '10%'}}>
+                              <td className="p-4 align-middle text-center">
                                 <div className="flex items-center justify-center gap-1">
                                   <Clock className="h-4 w-4 text-muted-foreground flex-shrink-0" />
                                   <span>{course.durationHours} h</span>
                                 </div>
                               </td>
-                              <td className="p-4 align-middle text-center" style={{flexBasis: '10%'}}>
+                              <td className="p-4 align-middle text-center">
                                 <Badge variant={course.isActive ? "default" : "secondary"}>
                                   {course.isActive ? "Active" : "Inactive"}
                                 </Badge>
                               </td>
-                              <td className="p-4 align-middle text-center" style={{flexBasis: '10%'}}>
+                              <td className="p-4 align-middle text-center">
                                 <div className="flex items-center justify-center gap-1">
                                   <Users className="h-4 w-4 text-muted-foreground flex-shrink-0" />
                                   <span>{course.enrolledStudents || 0}</span>
                                 </div>
                               </td>
-                              <td className="p-4 align-middle" style={{flexBasis: '16%'}}>
+                              <td className="p-4 align-middle">
                                 <span className="text-sm">{new Date(course.created_at).toLocaleDateString()}</span>
                               </td>
-                              <td className="p-4 align-middle text-center" style={{flexBasis: '10%'}}>
+                              <td className="p-4 align-middle text-center">
                                 <DropdownMenu>
                                   <DropdownMenuTrigger asChild>
                                     <Button variant="ghost" size="sm">
@@ -504,10 +511,8 @@ export default function CoursesManagement() {
                                 </DropdownMenu>
                               </td>
                             </tr>
-                          </FadeIn>
                         ))}
                       </tbody>
-                    </StaggerContainer>
                   </table>
                 </div>
 

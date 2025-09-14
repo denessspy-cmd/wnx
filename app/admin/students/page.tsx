@@ -1,5 +1,6 @@
 "use client"
 
+import { useModalState } from "@/hooks/use-modal-state"
 import { useEffect, useState, useMemo } from "react"
 import { useRouter } from "next/navigation"
 import { useSQLiteAuth } from "@/components/auth/sqlite-auth-context"
@@ -15,6 +16,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { DeleteAlert } from "@/components/ui/delete-alert"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
+import { Modal, ModalHeader, ModalTitle } from "@/components/ui/modal"
 import { 
   Search, 
   Download, 
@@ -282,6 +284,8 @@ export default function StudentsManagement() {
       ),
     ].join("\n")
 
+    if (typeof window === 'undefined' || typeof document === 'undefined') return
+    
     const blob = new Blob([csvContent], { type: "text/csv" })
     const url = window.URL.createObjectURL(blob)
     const a = document.createElement("a")
@@ -521,170 +525,175 @@ export default function StudentsManagement() {
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse" style={{tableLayout: 'fixed'}}>
                     <thead className="border-b">
-                      <tr className="flex w-full">
-                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground cursor-pointer" style={{flexBasis: '20%'}} onClick={() => handleSort('fullName')}>
+                      <tr>
+                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground cursor-pointer" onClick={() => handleSort('fullName')}>
                           <div className="flex items-center gap-2">
                             Name
                             <ArrowUpDown className="h-4 w-4" />
                           </div>
                         </th>
-                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground cursor-pointer" style={{flexBasis: '20%'}} onClick={() => handleSort('email')}>
+                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground cursor-pointer" onClick={() => handleSort('email')}>
                           <div className="flex items-center gap-2">
                             Email
                             <ArrowUpDown className="h-4 w-4" />
                           </div>
                         </th>
-                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground" style={{flexBasis: '15%'}}>
+                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
                           <div className="flex items-center gap-2">
                             Phone
                           </div>
                         </th>
-                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground cursor-pointer" style={{flexBasis: '10%'}} onClick={() => handleSort('generation')}>
+                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground cursor-pointer" onClick={() => handleSort('generation')}>
                           <div className="flex items-center justify-center gap-2">
                             Generation
                             <ArrowUpDown className="h-4 w-4" />
                           </div>
                         </th>
-                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground cursor-pointer" style={{flexBasis: '15%'}} onClick={() => handleSort('registrationDate')}>
+                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground cursor-pointer" onClick={() => handleSort('registrationDate')}>
                           <div className="flex items-center gap-2">
                             Registration
                             <ArrowUpDown className="h-4 w-4" />
                           </div>
                         </th>
-                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground" style={{flexBasis: '10%'}}>
+                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground">
                           <div className="flex items-center justify-center gap-2">
                             Status
                           </div>
                         </th>
-                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground cursor-pointer" style={{flexBasis: '10%'}} onClick={() => handleSort('coursesEnrolled')}>
+                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground cursor-pointer" onClick={() => handleSort('coursesEnrolled')}>
                           <div className="flex items-center justify-center gap-2">
                             Courses
                             <ArrowUpDown className="h-4 w-4" />
                           </div>
                         </th>
-                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground cursor-pointer" style={{flexBasis: '15%'}} onClick={() => handleSort('lastLogin')}>
+                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground cursor-pointer" onClick={() => handleSort('lastLogin')}>
                           <div className="flex items-center gap-2">
                             Last Login
                             <ArrowUpDown className="h-4 w-4" />
                           </div>
                         </th>
-                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground" style={{flexBasis: '10%'}}>
+                        <th className="h-12 px-4 text-center align-middle font-medium text-muted-foreground">
                           <div className="flex items-center justify-center gap-2">
                             Actions
                           </div>
                         </th>
                       </tr>
                     </thead>
-                    <StaggerContainer>
-                      <tbody className="w-full flex flex-1 flex-col">
-                        {paginatedStudents.map((student, index) => (
-                          <FadeIn key={student.id} delay={0.6 + index * 0.05} className="w-full">
-                            <tr className="border-b transition-colors hover:bg-muted/50 flex w-full">
-                              <td className="p-4 align-middle font-medium" style={{flexBasis: '20%'}}>
-                                 <div className="flex flex-col">
-                                   <span className="truncate">{student.fullName}</span>
-                                   {student.isAdmin && <span className="text-xs text-primary font-medium">Admin</span>}
-                                 </div>
-                               </td>
-                               <td className="p-4 align-middle" style={{flexBasis: '20%'}}>
-                                 <div className="flex items-center gap-2">
-                                   <Mail className="h-4 w-4 text-muted-foreground flex-shrink-0" />
-                                   <span className="truncate">{student.email}</span>
-                                 </div>
-                               </td>
-                               <td className="p-4 align-middle" style={{flexBasis: '15%'}}>
-                                 <div className="flex items-center gap-2">
-                                   <Phone className="h-4 w-4 text-muted-foreground flex-shrink-0" />
-                                   <span>{student.phone}</span>
-                                 </div>
-                               </td>
-                               <td className="p-4 align-middle text-center" style={{flexBasis: '10%'}}>
-                                 <Badge variant="outline" className="font-medium">
-                                   {student.generation}
-                                 </Badge>
-                               </td>
-                               <td className="p-4 align-middle" style={{flexBasis: '15%'}}>
-                                 <div className="flex items-center gap-2">
-                                   <Calendar className="h-4 w-4 text-muted-foreground flex-shrink-0" />
-                                   <span className="text-sm">{student.registrationDate.toLocaleDateString()}</span>
-                                 </div>
-                               </td>
-                               <td className="p-4 align-middle text-center" style={{flexBasis: '10%'}}>
-                                 <Badge variant={student.isActive ? "default" : "secondary"} className="font-medium">
-                                   {student.isActive ? "Active" : "Inactive"}
-                                 </Badge>
-                               </td>
-                               <td className="p-4 align-middle text-center" style={{flexBasis: '10%'}}>
-                                 <div className="flex items-center justify-center gap-2">
-                                   <BookOpen className="h-4 w-4 text-muted-foreground flex-shrink-0" />
-                                   <span className="font-medium">{student.coursesEnrolled}</span>
-                                 </div>
-                               </td>
-                               <td className="p-4 align-middle" style={{flexBasis: '15%'}}>
-                                 <div className="flex items-center gap-2">
-                                   <Activity className="h-4 w-4 text-muted-foreground flex-shrink-0" />
-                                   <span className="text-sm">
-                                     {student.lastLogin ? student.lastLogin.toLocaleDateString() : "Never"}
-                                   </span>
-                                 </div>
-                               </td>
-                               <td className="p-4 align-middle text-center" style={{flexBasis: '10%'}}>
-                                <DropdownMenu>
-                                  <DropdownMenuTrigger asChild>
-                                    <Button variant="ghost" size="sm">
-                                      <MoreHorizontal className="h-4 w-4" />
-                                    </Button>
-                                  </DropdownMenuTrigger>
-                                  <DropdownMenuContent align="end">
-                                    <DropdownMenuItem onClick={() => handleViewDetails(student)}>
-                                      <Eye className="h-4 w-4 mr-2" />
-                                      View Details
+                    <tbody>
+                      {paginatedStudents.map((student, index) => (
+                        <tr 
+                          key={student.id} 
+                          className="border-b transition-colors hover:bg-muted/50"
+                          style={{
+                            opacity: 0,
+                            transform: 'translateY(10px)',
+                            animation: `fadeSlide 0.3s forwards`,
+                            animationDelay: `${index * 0.05}s`
+                          }}
+                        >
+                          <td className="p-4 align-middle font-medium">
+                             <div className="flex flex-col">
+                               <span className="truncate">{student.fullName}</span>
+                               {student.isAdmin && <span className="text-xs text-primary font-medium">Admin</span>}
+                             </div>
+                           </td>
+                           <td className="p-4 align-middle">
+                             <div className="flex items-center gap-2">
+                               <Mail className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+                               <span className="truncate">{student.email}</span>
+                             </div>
+                           </td>
+                           <td className="p-4 align-middle">
+                             <div className="flex items-center gap-2">
+                               <Phone className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+                               <span>{student.phone}</span>
+                             </div>
+                           </td>
+                           <td className="p-4 align-middle text-center">
+                             <Badge variant="outline" className="font-medium">
+                               {student.generation}
+                             </Badge>
+                           </td>
+                           <td className="p-4 align-middle">
+                             <div className="flex items-center gap-2">
+                               <Calendar className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+                               <span className="text-sm">{student.registrationDate.toLocaleDateString()}</span>
+                             </div>
+                           </td>
+                           <td className="p-4 align-middle text-center">
+                             <Badge variant={student.isActive ? "default" : "secondary"} className="font-medium">
+                               {student.isActive ? "Active" : "Inactive"}
+                             </Badge>
+                           </td>
+                           <td className="p-4 align-middle text-center">
+                             <div className="flex items-center justify-center gap-2">
+                               <BookOpen className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+                               <span className="font-medium">{student.coursesEnrolled}</span>
+                             </div>
+                           </td>
+                           <td className="p-4 align-middle">
+                             <div className="flex items-center gap-2">
+                               <Activity className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+                               <span className="text-sm">
+                                 {student.lastLogin ? student.lastLogin.toLocaleDateString() : "Never"}
+                               </span>
+                             </div>
+                           </td>
+                           <td className="p-4 align-middle text-center">
+                            <DropdownMenu>
+                              <DropdownMenuTrigger asChild>
+                                <Button variant="ghost" size="sm">
+                                  <MoreHorizontal className="h-4 w-4" />
+                                </Button>
+                              </DropdownMenuTrigger>
+                              <DropdownMenuContent align="end">
+                                <DropdownMenuItem onClick={() => handleViewDetails(student)}>
+                                  <Eye className="h-4 w-4 mr-2" />
+                                  View Details
+                                </DropdownMenuItem>
+                                <DropdownMenuItem onClick={() => openEditModal(student)}>
+                                  <Edit className="h-4 w-4 mr-2" />
+                                  Edit
+                                </DropdownMenuItem>
+                                <DropdownMenuItem onClick={() => toggleStudentStatus(student.id)}>
+                                  {student.isActive ? (
+                                    <>
+                                      <UserX className="h-4 w-4 mr-2" />
+                                      Deactivate
+                                    </>
+                                  ) : (
+                                    <>
+                                      <UserCheck className="h-4 w-4 mr-2" />
+                                      Activate
+                                    </>
+                                  )}
+                                </DropdownMenuItem>
+                                <DropdownMenuItem onClick={() => toggleAdminStatus(student.id)}>
+                                  <Shield className="h-4 w-4 mr-2" />
+                                  {student.isAdmin ? "Remove Admin" : "Make Admin"}
+                                </DropdownMenuItem>
+                                <Separator />
+                                <DeleteAlert
+                                  onConfirm={() => deleteStudent(student.id, student.fullName)}
+                                  title="Delete Student"
+                                  description={`Are you sure you want to delete student ${student.fullName}? This action cannot be undone.`}
+                                  trigger={
+                                    <DropdownMenuItem
+                                      className="text-destructive focus:text-destructive"
+                                      onSelect={(e) => e.preventDefault()}
+                                    >
+                                      <Trash2 className="h-4 w-4 mr-2" />
+                                      Delete
                                     </DropdownMenuItem>
-                                    <DropdownMenuItem onClick={() => openEditModal(student)}>
-                                      <Edit className="h-4 w-4 mr-2" />
-                                      Edit
-                                    </DropdownMenuItem>
-                                    <DropdownMenuItem onClick={() => toggleStudentStatus(student.id)}>
-                                      {student.isActive ? (
-                                        <>
-                                          <UserX className="h-4 w-4 mr-2" />
-                                          Deactivate
-                                        </>
-                                      ) : (
-                                        <>
-                                          <UserCheck className="h-4 w-4 mr-2" />
-                                          Activate
-                                        </>
-                                      )}
-                                    </DropdownMenuItem>
-                                    <DropdownMenuItem onClick={() => toggleAdminStatus(student.id)}>
-                                      <Shield className="h-4 w-4 mr-2" />
-                                      {student.isAdmin ? "Remove Admin" : "Make Admin"}
-                                    </DropdownMenuItem>
-                                    <Separator />
-                                    <DeleteAlert
-                                      onConfirm={() => deleteStudent(student.id, student.fullName)}
-                                      title="Delete Student"
-                                      description={`Are you sure you want to delete student ${student.fullName}? This action cannot be undone.`}
-                                      trigger={
-                                        <DropdownMenuItem
-                                          className="text-destructive focus:text-destructive"
-                                          onSelect={(e) => e.preventDefault()}
-                                        >
-                                          <Trash2 className="h-4 w-4 mr-2" />
-                                          Delete
-                                        </DropdownMenuItem>
-                                      }
-                                    />
-                                  </DropdownMenuContent>
-                                </DropdownMenu>
-                                </td>
-                              </tr>
-                            </FadeIn>
-                          ))}
-                        </tbody>
-                      </StaggerContainer>
-                    </table>
+                                  }
+                                />
+                              </DropdownMenuContent>
+                            </DropdownMenu>
+                            </td>
+                          </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
 
                 {filteredAndSortedStudents.length === 0 && (

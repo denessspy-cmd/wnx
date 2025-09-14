@@ -3,11 +3,17 @@
 import React, { useEffect, useState, useRef } from 'react'
 import { cn } from '@/lib/utils'
 
-// Hook to detect if user prefers reduced motion
+// Hook to detect if user prefers reduced motion (with hydration safety)
 function useReducedMotion() {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
+  const [isMounted, setIsMounted] = useState(false)
 
   useEffect(() => {
+    setIsMounted(true)
+    
+    // Only access window APIs after component is mounted
+    if (typeof window === 'undefined') return
+    
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     setPrefersReducedMotion(mediaQuery.matches)
 
@@ -16,10 +22,11 @@ function useReducedMotion() {
     return () => mediaQuery.removeEventListener('change', handleChange)
   }, [])
 
-  return prefersReducedMotion
+  // Return false during SSR to prevent hydration mismatch
+  return isMounted ? prefersReducedMotion : false
 }
 
-// Hook for intersection observer with optimized performance
+// Hook for intersection observer with optimized performance (with hydration safety)
 function useIntersectionObserver({
   threshold = 0.1,
   root = null,
@@ -28,6 +35,7 @@ function useIntersectionObserver({
 }) {
   const [entry, setEntry] = useState<IntersectionObserverEntry>()
   const [node, setNode] = useState<Element | null>(null)
+  const [isMounted, setIsMounted] = useState(false)
   const observer = useRef<IntersectionObserver | null>(null)
 
   const frozen = entry?.isIntersecting && freezeOnceVisible
@@ -37,6 +45,13 @@ function useIntersectionObserver({
   }
 
   useEffect(() => {
+    setIsMounted(true)
+  }, [])
+
+  useEffect(() => {
+    // Only run on client side after component is mounted
+    if (typeof window === 'undefined' || !isMounted) return
+    
     const hasIOSupport = !!window.IntersectionObserver
 
     if (!hasIOSupport || frozen || !node) return
@@ -53,7 +68,7 @@ function useIntersectionObserver({
     observer.current.observe(node)
 
     return () => observer.current?.disconnect()
-  }, [node, JSON.stringify(threshold), root, rootMargin, frozen])
+  }, [node, JSON.stringify(threshold), root, rootMargin, frozen, isMounted])
 
   const disconnect = () => observer.current?.disconnect()
 
@@ -332,7 +347,7 @@ export function OptimizedSkeleton({
   return (
     <div className="space-y-2">
       {Array.from({ length: count }).map((_, index) => (
-        <div key={index} className={skeletonClass} style={skeletonStyle} />
+        <div key={`skeleton-${index}-${count}`} className={skeletonClass} style={skeletonStyle} />
       ))}
     </div>
   )

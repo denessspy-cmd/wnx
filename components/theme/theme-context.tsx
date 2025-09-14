@@ -18,8 +18,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>('light')
   const [isLoading, setIsLoading] = useState(true)
   const [isToggling, setIsToggling] = useState(false)
+  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
+    // Mark component as mounted to avoid hydration mismatch
+    setMounted(true)
+    
     // Check for saved theme preference or default to 'light'
     // Only run this on the client side to avoid SSR issues
     if (typeof window !== 'undefined') {
@@ -29,6 +33,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       
       setTheme(initialTheme)
       applyTheme(initialTheme)
+      setIsLoading(false)
+    } else {
       setIsLoading(false)
     }
   }, [])
@@ -86,6 +92,15 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     toggleTheme,
     isLoading,
     isToggling
+  }
+
+  // Prevent hydration mismatch by not rendering theme-dependent content until mounted
+  if (!mounted) {
+    return (
+      <ThemeContext.Provider value={value}>
+        {children}
+      </ThemeContext.Provider>
+    )
   }
 
   return (

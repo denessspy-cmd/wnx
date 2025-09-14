@@ -4,7 +4,7 @@ import React from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { BookOpen, Users, Award, BarChart3, Sparkles, ArrowRight, Star, Zap, Shield, Globe, User, LogOut } from "lucide-react"
+import { BookOpen, Users, Award, BarChart2, BarChart3, Sparkles, ArrowRight, Star, Zap, Shield, Globe, User, LogOut, Mail } from "lucide-react"
 import { FadeIn, SlideUp, StaggerContainer, PageTransition } from "@/components/ui/optimized-animations"
 import { useAuth } from "@/components/auth/sqlite-auth-context"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
@@ -39,13 +39,15 @@ export default function HomePage() {
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="relative">
-                <div className="absolute inset-0 bg-gradient-primary rounded-lg blur-sm opacity-75"></div>
-                <BookOpen className="relative h-8 w-8 text-white" />
+              <div className="relative group">
+                <div className="absolute -inset-1 bg-gradient-to-r from-yellow-500 to-red-500 rounded-xl blur-xl opacity-70 group-hover:opacity-90 transition duration-1000"></div>
+                <div className="relative h-12 w-12 bg-[url('/book-image-new.jpg?t=1234')] bg-cover bg-center rounded-xl border-4 border-yellow-500 shadow-2xl shadow-yellow-500/30 group-hover:shadow-yellow-500/50 transition-all duration-500 group-hover:scale-110" style={{ filter: 'brightness(1.1) contrast(1.1) saturate(1.2)' }}>
+                  <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/30 to-red-500/30 rounded-xl opacity-70 group-hover:opacity-90 transition duration-500"></div>
+                </div>
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-gradient-primary">WNX Platform</h1>
-                <p className="text-xs text-muted-foreground">Educational Excellence</p>
+                <h1 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500">WNX Platform</h1>
+                <p className="text-xs bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 to-red-500">Educational Excellence</p>
               </div>
             </div>
             <nav className="flex items-center gap-3">
@@ -120,20 +122,30 @@ export default function HomePage() {
         {/* Modern Hero Section */}
         <section className="relative py-24 px-4 overflow-hidden">
           {/* Background Elements */}
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-accent/5 to-secondary/5"></div>
-          <div className="absolute top-20 left-10 w-72 h-72 bg-gradient-primary rounded-full blur-3xl opacity-20 animate-pulse"></div>
-          <div className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-accent rounded-full blur-3xl opacity-15 animate-pulse" style={{animationDelay: '1s'}}></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/5 via-orange-500/5 to-red-500/5"></div>
+          <div className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-r from-yellow-500/20 to-red-500/20 rounded-full blur-3xl opacity-20 animate-pulse"></div>
+          <div className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-to-r from-yellow-500/15 to-red-500/15 rounded-full blur-3xl opacity-15 animate-pulse" style={{animationDelay: '1s'}}></div>
           
           <div className="container mx-auto text-center relative z-10">
-            <div className="inline-flex items-center gap-2 bg-gradient-primary/10 border border-primary/20 rounded-full px-4 py-2 mb-8">
-              <Sparkles className="h-4 w-4 text-primary" />
-              <span className="text-sm font-medium text-primary">Next-Generation Learning Platform</span>
+            {/* Large Logo Display */}
+            <div className="flex justify-center mb-12">
+              <div className="relative group">
+                <div className="absolute -inset-2 bg-gradient-to-r from-yellow-500 to-red-500 rounded-xl blur-xl opacity-70 group-hover:opacity-90 transition duration-1000"></div>
+                <div className="relative h-40 w-40 bg-[url('/book-image-new.jpg?t=1234')] bg-cover bg-center rounded-xl border-4 border-yellow-500 shadow-2xl shadow-yellow-500/30 group-hover:shadow-yellow-500/50 transition-all duration-500 group-hover:scale-110" style={{ filter: 'brightness(1.1) contrast(1.1) saturate(1.2)' }}>
+                  <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/30 to-red-500/30 rounded-xl opacity-70 group-hover:opacity-90 transition duration-500"></div>
+                </div>
+              </div>
+            </div>
+            
+            <div className="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-500/10 to-red-500/10 border border-yellow-500/20 rounded-full px-4 py-2 mb-8">
+              <Sparkles className="h-4 w-4 text-yellow-500" />
+              <span className="text-sm font-medium text-yellow-600">Next-Generation Learning Platform</span>
             </div>
             
             <SlideUp delay={0.1}>
             <h2 className="text-5xl md:text-7xl font-bold mb-6 text-balance">
-              <span className="text-gradient-primary">Excellence</span> in{' '}
-              <span className="text-gradient-accent">Educational</span>{' '}
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500">Excellence</span> in{' '}
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 to-red-500">Educational</span>{' '}
               Technology
             </h2>
             </SlideUp>
@@ -148,13 +160,13 @@ export default function HomePage() {
             <SlideUp delay={0.3}>
             <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
               <Link href="/login">
-                <Button size="lg" className="w-full sm:w-auto bg-gradient-primary hover:opacity-90 transition-all hover:scale-105 group px-8 py-4 text-lg">
+                <Button size="lg" className="w-full sm:w-auto bg-gradient-to-r from-yellow-500 to-red-500 hover:opacity-90 transition-all hover:scale-105 group px-8 py-4 text-lg">
                   Start Learning Today
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>
               <Link href="#features">
-                <Button variant="outline" size="lg" className="w-full sm:w-auto bg-transparent hover:bg-primary/5 transition-all hover:scale-105 px-8 py-4 text-lg">
+                <Button variant="outline" size="lg" className="w-full sm:w-auto bg-transparent border-yellow-500/50 hover:bg-yellow-500/5 text-yellow-700 hover:text-yellow-600 transition-all hover:scale-105 px-8 py-4 text-lg">
                   Explore Features
                 </Button>
               </Link>
@@ -166,20 +178,20 @@ export default function HomePage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 max-w-2xl mx-auto">
               <FadeIn>
               <div className="text-center">
-                <div className="text-3xl font-bold text-gradient-primary mb-2">10K+</div>
-                <div className="text-muted-foreground">Active Students</div>
+                <div className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 mb-2">10K+</div>
+                <div className="text-yellow-700/70">Active Students</div>
               </div>
               </FadeIn>
               <FadeIn>
               <div className="text-center">
-                <div className="text-3xl font-bold text-gradient-accent mb-2">500+</div>
-                <div className="text-muted-foreground">Courses Available</div>
+                <div className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 to-red-500 mb-2">500+</div>
+                <div className="text-yellow-700/70">Courses Available</div>
               </div>
               </FadeIn>
               <FadeIn>
               <div className="text-center">
-                <div className="text-3xl font-bold text-gradient-primary mb-2">98%</div>
-                <div className="text-muted-foreground">Success Rate</div>
+                <div className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 mb-2">98%</div>
+                <div className="text-yellow-700/70">Success Rate</div>
               </div>
               </FadeIn>
             </div>
@@ -189,15 +201,15 @@ export default function HomePage() {
 
       {/* Modern Features Section */}
       <section id="features" className="py-24 px-4 relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-muted/30 to-background"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-yellow-500/5 to-background"></div>
         <div className="container mx-auto relative z-10">
           <SlideUp>
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 bg-gradient-accent/10 border border-accent/20 rounded-full px-4 py-2 mb-6">
-              <Star className="h-4 w-4 text-accent" />
-              <span className="text-sm font-medium text-accent">Powerful Features</span>
+            <div className="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-500/10 to-red-500/10 border border-yellow-500/20 rounded-full px-4 py-2 mb-6">
+              <Star className="h-4 w-4 text-yellow-500" />
+              <span className="text-sm font-medium text-yellow-600">Powerful Features</span>
             </div>
-            <h3 className="text-4xl md:text-5xl font-bold mb-6 text-gradient-primary">Platform Features</h3>
+            <h3 className="text-4xl md:text-5xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500">Platform Features</h3>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Discover the tools and features that make learning engaging, effective, and enjoyable.
             </p>
@@ -301,47 +313,32 @@ export default function HomePage() {
           <StaggerContainer>
           <div className="grid md:grid-cols-3 gap-8">
             <FadeIn>
-            <div className="text-center group">
-              <div className="relative mx-auto mb-6 w-fit">
-                <div className="absolute inset-0 bg-gradient-primary rounded-full blur-xl opacity-30 group-hover:opacity-50 transition-opacity"></div>
-                <div className="relative bg-gradient-primary rounded-full p-6">
-                  <Zap className="h-10 w-10 text-white" />
-                </div>
+            <div className="p-6 bg-card rounded-xl border border-yellow-500/20 shadow-sm hover:shadow-yellow-500/10 transition-all duration-300">
+              <div className="bg-gradient-to-r from-yellow-500/10 to-orange-500/10 p-3 rounded-lg w-fit mb-4">
+                <Zap className="h-6 w-6 text-yellow-600" />
               </div>
-              <h4 className="text-2xl font-bold mb-4 group-hover:text-primary transition-colors">Lightning Fast</h4>
-              <p className="text-muted-foreground leading-relaxed">
-                Optimized performance ensures smooth learning experiences across all devices and platforms.
-              </p>
+              <h4 className="text-xl font-semibold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-yellow-600 to-orange-600">Lightning Fast</h4>
+              <p className="text-yellow-700/70">Optimized performance ensures smooth learning experiences across all devices and platforms.</p>
             </div>
             </FadeIn>
             
             <FadeIn>
-            <div className="text-center group">
-              <div className="relative mx-auto mb-6 w-fit">
-                <div className="absolute inset-0 bg-gradient-accent rounded-full blur-xl opacity-30 group-hover:opacity-50 transition-opacity"></div>
-                <div className="relative bg-gradient-accent rounded-full p-6">
-                  <Shield className="h-10 w-10 text-white" />
-                </div>
+            <div className="p-6 bg-card rounded-xl border border-orange-500/20 shadow-sm hover:shadow-orange-500/10 transition-all duration-300">
+              <div className="bg-gradient-to-r from-orange-500/10 to-red-500/10 p-3 rounded-lg w-fit mb-4">
+                <Shield className="h-6 w-6 text-orange-600" />
               </div>
-              <h4 className="text-2xl font-bold mb-4 group-hover:text-accent transition-colors">Secure & Private</h4>
-              <p className="text-muted-foreground leading-relaxed">
-                Enterprise-grade security protects your data with advanced encryption and privacy controls.
-              </p>
+              <h4 className="text-xl font-semibold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-orange-600 to-red-600">Secure & Private</h4>
+              <p className="text-orange-700/70">Enterprise-grade security protects your data with advanced encryption and privacy controls.</p>
             </div>
             </FadeIn>
             
             <FadeIn>
-            <div className="text-center group">
-              <div className="relative mx-auto mb-6 w-fit">
-                <div className="absolute inset-0 bg-gradient-primary rounded-full blur-xl opacity-30 group-hover:opacity-50 transition-opacity"></div>
-                <div className="relative bg-gradient-primary rounded-full p-6">
-                  <Globe className="h-10 w-10 text-white" />
-                </div>
+            <div className="p-6 bg-card rounded-xl border border-red-500/20 shadow-sm hover:shadow-red-500/10 transition-all duration-300">
+              <div className="bg-gradient-to-r from-red-500/10 to-yellow-500/10 p-3 rounded-lg w-fit mb-4">
+                <Globe className="h-6 w-6 text-red-600" />
               </div>
-              <h4 className="text-2xl font-bold mb-4 group-hover:text-primary transition-colors">Global Access</h4>
-              <p className="text-muted-foreground leading-relaxed">
-                Learn from anywhere in the world with our cloud-based platform and mobile-first design.
-              </p>
+              <h4 className="text-xl font-semibold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-red-600 to-yellow-600">Global Access</h4>
+              <p className="text-red-700/70">Learn from anywhere in the world with our cloud-based platform and mobile-first design.</p>
             </div>
             </FadeIn>
           </div>
@@ -349,32 +346,51 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Contact Us Section */}
+      <section id="contact" className="py-24 px-4 relative">
+        <div className="absolute inset-0 bg-gradient-to-b from-background to-yellow-500/5"></div>
+        <div className="container mx-auto relative z-10">
+          <SlideUp>
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-500/10 to-red-500/10 border border-yellow-500/20 rounded-full px-4 py-2 mb-6">
+              <Mail className="h-4 w-4 text-yellow-500" />
+              <span className="text-sm font-medium text-yellow-600">Get in Touch</span>
+            </div>
+            <h3 className="text-4xl md:text-5xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500">Contact Us</h3>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Have questions about our platform? We're here to help you get started.
+            </p>
+          </div>
+          </SlideUp>
+        </div>
+      </section>
+      
       {/* Modern Footer */}
-      <footer className="relative border-t border-border/50 py-16 px-4 bg-gradient-to-br from-muted/30 to-background">
-        <div className="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent"></div>
+      <footer className="relative border-t border-yellow-500/10 py-16 px-4 bg-gradient-to-br from-yellow-500/5 to-background">
+        <div className="absolute inset-0 bg-gradient-to-t from-yellow-500/5 to-transparent"></div>
         <div className="container mx-auto relative z-10">
           <FadeIn>
           <div className="text-center mb-8">
             <div className="flex items-center justify-center gap-3 mb-4">
               <div className="relative">
-                <div className="absolute inset-0 bg-gradient-primary rounded-lg blur-sm opacity-75"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-yellow-500 to-red-500 rounded-lg blur-sm opacity-75"></div>
                 <BookOpen className="relative h-8 w-8 text-white" />
               </div>
-              <h3 className="text-2xl font-bold text-gradient-primary">WNX Platform</h3>
+              <h3 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500">WNX Platform</h3>
             </div>
-            <p className="text-lg text-muted-foreground mb-8 max-w-md mx-auto">
+            <p className="text-lg text-yellow-700/70 mb-8 max-w-md mx-auto">
               Empowering education through innovative technology and modern learning experiences.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
               <Link href="/login">
-                <Button className="bg-gradient-primary hover:opacity-90 transition-all hover:scale-105">
-                  Get Started Today
+                <Button className="bg-gradient-to-r from-yellow-500 to-red-500 text-white font-medium hover:from-yellow-600 hover:to-red-600 transition-all duration-300 shadow-md hover:shadow-yellow-500/20">
+                  Student Login
                 </Button>
               </Link>
               <Link href="/admin/login">
-                <Button variant="outline" className="hover:bg-primary/5 transition-all hover:scale-105">
-                  Admin Access
+                <Button variant="outline" className="bg-white/10 text-yellow-600 font-medium border border-yellow-500/30 hover:bg-yellow-500/10 transition-all duration-300 shadow-sm hover:shadow-yellow-500/10">
+                  Admin Login
                 </Button>
               </Link>
             </div>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" width="200" height="60">
+  <!-- Background Gradient -->
+  <defs>
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="50%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Main Logo Shape -->
+  <rect x="10" y="10" width="40" height="40" rx="8" fill="url(#logoGradient)" />
+  
+  <!-- Abstract W Shape -->
+  <path d="M20 20 L25 35 L30 25 L35 35 L40 20" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  
+  <!-- Text -->
+  <text x="60" y="30" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1e293b">WNX</text>
+  <text x="60" y="45" font-family="Arial, sans-serif" font-size="12" fill="#64748b">Platform</text>
+  
+  <!-- Decorative Element -->
+  <circle cx="45" cy="15" r="3" fill="#f472b6" />
+</svg>

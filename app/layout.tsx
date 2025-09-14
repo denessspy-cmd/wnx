@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   title: "WNX Platform - Educational Excellence",
   description: "Comprehensive educational platform for students and administrators",
   generator: "v0.app",
+  icons: {
+    icon: "/favicon.svg",
+  },
 }
 
 export default function RootLayout({

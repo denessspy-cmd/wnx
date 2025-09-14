@@ -212,6 +212,30 @@ function StudentDashboardContent() {
         <StudentHeader />
 
         <main className="container mx-auto px-4 py-8 relative z-10">
+          {/* Logo Welcome Banner */}
+          <FadeIn>
+            <div className="flex flex-col items-center justify-center mb-12 p-6 rounded-2xl bg-gradient-to-r from-yellow-500/10 via-orange-500/10 to-red-500/10 border border-yellow-500/20 shadow-xl relative overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-r from-yellow-500/5 to-red-500/5 blur-xl"></div>
+              <div className="flex flex-col md:flex-row items-center justify-center gap-8 z-10">
+                <div className="relative group">
+                  <div className="absolute -inset-1 bg-gradient-to-r from-yellow-500 to-red-500 rounded-xl blur-xl opacity-70 group-hover:opacity-90 transition duration-1000"></div>
+                  <div className="relative h-40 w-40 md:h-48 md:w-48 bg-[url('/book-image-new.jpg?t=1234')] bg-cover bg-center rounded-xl border-4 border-yellow-500 shadow-2xl shadow-yellow-500/30 group-hover:shadow-yellow-500/50 transition-all duration-500 group-hover:scale-110" style={{ filter: 'brightness(1.1) contrast(1.1) saturate(1.2)', transform: 'rotate(0deg)' }}>
+                    <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/30 to-red-500/30 rounded-xl opacity-70 group-hover:opacity-90 transition duration-500"></div>
+                  </div>
+                </div>
+                <div className="text-center md:text-left">
+                  <h2 className="text-3xl md:text-4xl font-bold mb-2">
+                    <span className="bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500">WNX Platform</span>
+                  </h2>
+                  <p className="text-xl md:text-2xl font-medium mb-4">
+                    <span className="bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 to-red-500">Educational Excellence</span>
+                  </p>
+                  <p className="text-lg text-muted-foreground max-w-md">Your journey to academic success starts here. Explore our courses and resources designed for your educational growth.</p>
+                </div>
+              </div>
+            </div>
+          </FadeIn>
+          
           {/* Modern Welcome Section */}
           <FadeIn>
             <div className="mb-12">

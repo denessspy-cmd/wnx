@@ -73,29 +73,29 @@ export async function GET(request: NextRequest) {
 
     // Combine and sort all activities
     const allActivities = [
-      ...registrations.map((r: any) => ({
-        id: r.id,
+      ...registrations.map((r: any, index: number) => ({
+        id: `reg_${r.id}_${index}`,
         type: r.type,
         description: r.description,
         timestamp: r.timestamp,
         user_name: r.full_name
       })),
-      ...completions.map((c: any) => ({
-        id: c.id,
+      ...completions.map((c: any, index: number) => ({
+        id: `comp_${c.id}_${index}`,
         type: c.type,
         description: c.description,
         timestamp: c.timestamp,
         user_name: c.full_name
       })),
-      ...adminActions.map((a: any) => ({
-        id: a.id,
+      ...adminActions.map((a: any, index: number) => ({
+        id: `admin_${a.id}_${index}`,
         type: a.type,
         description: a.description,
         timestamp: a.timestamp,
         user_name: a.full_name
       })),
-      ...logins.map((l: any) => ({
-        id: l.id,
+      ...logins.map((l: any, index: number) => ({
+        id: `login_${l.id}_${index}`,
         type: l.type,
         description: l.description,
         timestamp: l.timestamp,

@@ -89,7 +89,7 @@ function LoginHistoryContent() {
 
   // Fix body pointer-events issue when view dialog closes
   useEffect(() => {
-    if (!viewModal.isOpen) {
+    if (!viewModal.isOpen && typeof document !== 'undefined') {
       // Reset body pointer-events when view dialog closes
       document.body.style.pointerEvents = ''
     }
